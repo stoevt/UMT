@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 ############################
 # Append our default compiler flags for CMake build types.
 #
@@ -33,6 +36,10 @@ if (NOT "${CMAKE_BUILD_TYPE}" STREQUAL "")
       set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-O2 -g -diag-enable=remark -Wall -Wextra -Wshadow -fdiagnostics-show-option")
       set(CMAKE_CXX_FLAGS_DEBUG "-O0 -g -diag-enable=remark -Wall -Wextra -Wshadow -fdiagnostics-show-option")
 
+   elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "NVHPC")
+      set(CMAKE_CXX_FLAGS_RELEASE "-O2 -Mfprelaxed -Munroll=n:4 -mp -tp=host -DNDEBUG")
+      set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-O3 -g -tp=host -Minform=inform -DNDEBUG")
+      set(CMAKE_CXX_FLAGS_DEBUG "-O0 -g -tp=host -Minform=inform -Mbounds")
    elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "PGI")
 
    elseif("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Cray")
@@ -73,6 +80,10 @@ if (NOT "${CMAKE_BUILD_TYPE}" STREQUAL "")
       # Check all, at least in the latest LLVM-intel compiler, uses the adress sanitizer for "-check all", so the final link line needs some flags too.
       set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -g -warn all,noexternal,nointerfaces -diag-enable=remark -fpen=0 -traceback")
 
+   elseif("${CMAKE_Fortran_COMPILER_ID}" STREQUAL "NVHPC")
+      set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -Munroll=n:4 -Mfprelaxed -mp -tp=host -DNDEBUG")
+      set(CMAKE_Fortran_FLAGS_RELWITHDEBINFO "-O3 -g -tp=host -Minform=inform -DNDEBUG")
+      set(CMAKE_Fortran_FLAGS_DEBUG "-O0 -g -tp=host -Minform=inform -Mbounds -Mchkptr")
    elseif("${CMAKE_Fortran_COMPILER_ID}" STREQUAL "PGI")
 
       # Note : Cray Fortran completely fails to provide any initial set of flags for build types.  Ticket has been submitted to HPE. --black27

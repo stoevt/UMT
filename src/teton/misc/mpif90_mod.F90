@@ -1,3 +1,5 @@
+! SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved
+! SPDX-License-Identifier: MIT
 module mpif90_mod
 
 #include "macros.h"
@@ -50,7 +52,7 @@ contains
 
 !    local variables
      integer    :: length, ierror
-     real(double) :: sendBuf
+     real(double) :: sendBuf(1), recvTmp(1)
 
 !     character(4), dimension(4) :: mpiOps = &
 !                                   (/"min ","max ","prod","sum "/)
@@ -59,7 +61,7 @@ contains
 !     TETON_ASSERT(any(mpiOp==mpiOps(:)),"Invalid MPI Reduction Operation")
 
 !      copy the send buffer into temporary storage
-       sendBuf = recvBuf
+       sendBuf(1) = recvBuf
 
 !      MPI Barrier is implicit for MPI_Allreduce
 
@@ -67,20 +69,21 @@ contains
        length = 1
        select case (mpiOp)
        case ("min")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_REAL8, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_REAL8, &
             MPI_MIN, comm, ierror)
        case ("max")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_REAL8, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_REAL8, &
             MPI_MAX, comm, ierror)
        case ("prod")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_REAL8, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_REAL8, &
             MPI_PROD, comm, ierror)
        case ("sum")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_REAL8, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_REAL8, &
             MPI_SUM, comm, ierror)
        end select
 
        TETON_VERIFY( ierror == MPI_SUCCESS, "MPI call failed")
+       recvBuf = recvTmp(1)
 
      return
   end subroutine mpi_MPIAllReduce_r
@@ -168,7 +171,7 @@ contains
 
 !    local variables
      integer    :: length, ierror
-     integer    :: sendBuf
+     integer    :: sendBuf(1), recvTmp(1)
 
 !     character(4), dimension(4) :: mpiOps = &
 !                                   (/"min ","max ","prod","sum "/)
@@ -177,7 +180,7 @@ contains
 !     TETON_ASSERT(any(mpiOp==mpiOps(:)),"Invalid MPI Reduction Operation")
 
 !      copy the send buffer into temporary storage
-       sendBuf = recvBuf
+       sendBuf(1) = recvBuf
 
 !      MPI Barrier is implicit for MPI_Allreduce
 
@@ -185,20 +188,21 @@ contains
        length = 1
        select case (mpiOp)
        case ("min")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_INTEGER, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_INTEGER, &
             MPI_MIN, comm, ierror)
        case ("max")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_INTEGER, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_INTEGER, &
             MPI_MAX, comm, ierror)
        case ("prod")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_INTEGER, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_INTEGER, &
             MPI_PROD, comm, ierror)
        case ("sum")
-          call MPI_Allreduce(sendBuf, recvBuf, length, MPI_INTEGER, &
+          call MPI_Allreduce(sendBuf, recvTmp, length, MPI_INTEGER, &
             MPI_SUM, comm, ierror)
        end select
 
        TETON_VERIFY( ierror == MPI_SUCCESS, "MPI call failed")
+       recvBuf = recvTmp(1)
 
      return
   end subroutine mpi_MPIAllReduce_i

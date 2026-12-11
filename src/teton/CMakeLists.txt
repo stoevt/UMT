@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: MIT
+
 include(../cmake/SubDirList.cmake)
 
 # Quiet the warning that the relative source path for INTERFACE
@@ -224,7 +227,9 @@ if(ENABLE_TESTS)
 
   # Generally preferred to link with the Fortran compiler.
   # Intel has trouble with this, fallback on using the C++ compiler to link.
-  if ( NOT CMAKE_Fortran_COMPILER_ID STREQUAL "Intel" AND NOT CMAKE_Fortran_COMPILER_ID STREQUAL IntelLLVM)
+  if (CMAKE_Fortran_COMPILER_ID MATCHES "^(NVHPC|PGI)$")
+    set_target_properties(test_driver PROPERTIES LINKER_LANGUAGE CXX)
+  elseif ( NOT CMAKE_Fortran_COMPILER_ID STREQUAL "Intel" AND NOT CMAKE_Fortran_COMPILER_ID STREQUAL IntelLLVM)
     set_target_properties(test_driver PROPERTIES LINKER_LANGUAGE Fortran)
   endif ()
 

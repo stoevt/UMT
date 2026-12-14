@@ -1,5 +1,3 @@
-! SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved
-! SPDX-License-Identifier: MIT
 module mpif90_mod
 
 #include "macros.h"

@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-# SPDX-License-Identifier: MIT
-
 include(../cmake/SubDirList.cmake)
 
 # Quiet the warning that the relative source path for INTERFACE

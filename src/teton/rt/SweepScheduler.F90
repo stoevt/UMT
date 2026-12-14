@@ -1,5 +1,3 @@
-! SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved
-! SPDX-License-Identifier: MIT
 !***********************************************************************
 !                        Version 1:  09/96, PFN                        *
 !                                                                      *
